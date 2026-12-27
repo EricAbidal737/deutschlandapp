@@ -1,29 +1,36 @@
-# Testprotokoll · v0.1
+# Testprotokoll · v0.2
 
-Automatisiert: 11 Tests bestanden (Node.js-integrierter Test Runner).
+**17 automatisierte Tests bestanden.** Ausgeführt mit Node.js Test Runner; JavaScript-Syntax zusätzlich geprüft.
 
-- Sieben eindeutige Profile, Hauptprofil lediger Ingenieur
-- Kontostand = frei verfügbares Geld + Bezahlkartengeld bei allen Profilen
-- Korrekte Beispielsummen für zwei Profile
-- Profilwechsel aktualisiert Konto und Vermögen
-- Immobilienregistrierung bleibt beim ausgewählten Profil
-- Fahrzeugregistrierung sowie Validierung negativer/ungültiger Eingaben
-- Datenschutz-Einstellungen sind profilbezogen
-- Postfach-Gelesenstatus ist profilbezogen
-- Serialisierung und Wiederherstellung des Datensatzes
-- Deaktivierte Steuerplatzhalter und keine externen Integrationsaufrufe
+- Acht eindeutige Profile, einschließlich Vermögensprofil ohne Einkünfte
+- Guthaben und Zwischenstände konsistent und nicht negativ
+- Jede Bezahlkartenabbuchung vollständig einer staatlichen Gutschrift zugeordnet
+- Staatliche Verwendungsnachweise stimmen bis auf den Cent
+- Alle sieben Einkunftsarten im Beispieldatensatz
+- Manuelle Einkommensbuchung profilbezogen
+- Freie Überweisung belastet ausschließlich das freie Konto; Überziehung abgelehnt
+- Kartenbuchung belastet ausschließlich die Karte; Mittelherkunft nachvollziehbar
+- 2,75 % p.a.; Verzinsung nur für freie Mittel, 30-Tage-Simulation
+- Alle sechs Vermögenskategorien einschließlich Verbindlichkeiten
+- Nettovermögen korrekt einschließlich freiem Deutschland-Konto
+- Bund-AI-Schätzband, Nominalwerte, keine Wiederholungsspirale
+- Vermögensdaten und Schätzungen profilbezogen
+- Grundsteuer/Verwarnung und lokal simulierter Behördenkontakt
+- Datenschutz- und Lesestatus profilbezogen
+- Migration von v0.1 (zusätzliche Werte, Profilwahl, Freigaben, Lesestatus)
+- Steuerfelder deaktiviert, keine realen Netzwerkoperationen
 
-Zusätzlich im interaktiven Chrome-Browser überprüft:
-- Startansicht und alle sieben auswählbaren Profile
-- Ingenieur: 4.682,40 € Gesamtguthaben, davon 0,00 € Bezahlkarte
-- Zahlungsfilter Staat und Details der Steuererstattung
-- Patrick Lange: 1.120,00 € gesamt, 120,00 € Bezahlkarte, 1.000,00 € frei verfügbar
-- Fahrzeug über Formular mit 2.500 € registriert; danach direkt angezeigt
-- Postfach-Nachricht geöffnet
-- Freigabe des Berufsstands deaktiviert und im Profil als nicht freigegeben angezeigt
-- Nach Neuladen: Profil und registriertes Fahrzeug weiterhin vorhanden
-- Wechsel zum Ingenieur: Testfahrzeug dort nicht sichtbar
-- Beide Steuererklärungen sichtbar und nicht anklickbar
-- Desktopansicht visuell geprüft; responsive CSS vorhanden. Kein Gerätetest auf einem physischen iPhone durchgeführt.
+## Interaktive Chrome-Browsertests
 
-Testdaten der Browsersitzung werden nicht mitgeliefert: Das Projekt startet mit den sieben ursprünglichen Beispielprofilen. GitHub-Pages-Veröffentlichung / produktive Behörden-, Steuer- und Zahlungsfunktionen nicht getestet, weil nicht Teil der Demo.
+- Name und Flagge vorhanden; Kontoansicht beim Ingenieur mit freiem Guthaben 4.111,64 €, Kartenguthaben 46 € und Zinsstand 2,75 % eröffnet.
+- Fiktive 20-€-Überweisung: nur das frei verfügbare Konto belastet; Kartenbetrag unverändert.
+- 5,50-€-Lebensmittelzahlung über Bezahlkarte: neuer Kartenstand 40,50 €; Mittelherkunft und zugehöriger Verwendungsnachweis in der Zahlungshistorie nachvollziehbar.
+- 30-Tage-Zinssimulation: 9,25 € wurden dem freien Guthaben gutgeschrieben, während das Kartenkonto unverändert blieb.
+- Immobilienuntermenü mit Herkunft, fiktives Grundbuch und Bund-AI-Schätzung geöffnet. Schätzwert nach Übernahme im Vermögensbereich angezeigt.
+- Schenkung von 500 € Test-Aktien registriert; Herkunft in Detailansicht angezeigt.
+- Grundsteuerbescheid und Verwarnung im Postfach angezeigt; Demo-Nachricht und Eingangsbestätigung im Postfach geprüft.
+- Acht Profile sichtbar; Clara ohne Einkünfte, aber 1.114.000 € simuliertes Nettovermögen.
+- Neuladen erhält ausgewähltes Profil; Gesamtschätzung zeigt bisherigen und geschätzten Nettowert samt Differenz.
+- Keine echte Zahlung, Veröffentlichung oder Behördenkommunikation getestet. Kein physischer iPhone-Gerätetest.
+
+Die Browser-Testbuchungen sind nur in der internen Testbrowser-Sitzung entstanden und nicht Bestandteil des gelieferten Beispieldatensatzes.
